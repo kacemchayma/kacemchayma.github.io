@@ -30,10 +30,15 @@ svg{display:block;width:100%}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+#ld{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:20px;background:var(--deep);font:800 26px Montserrat,sans-serif;transition:opacity .45s,visibility .45s;animation:ldout .4s 2.6s forwards}
+#ld.off{opacity:0;visibility:hidden}#ld i{width:170px;height:4px;border-radius:2px;overflow:hidden;background:#ffffff1f}
+#ld i::before{content:"";display:block;width:45%;height:100%;border-radius:2px;background:var(--hot);animation:ldrun 1s ease-in-out infinite}
+@keyframes ldrun{from{transform:translateX(-110%)}to{transform:translateX(240%)}}@keyframes ldout{to{opacity:0;visibility:hidden}}
 </style>
 <style>.fe .top+.why{margin-top:32px}</style>
 </head>
 <body>
+<div id="ld" aria-hidden="true">Chaima Kacem<i></i></div><script>try{if(sessionStorage.getItem("ck-ld"))document.getElementById("ld").remove();else sessionStorage.setItem("ck-ld",1)}catch(e){}</script>
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--deep)}
 nav{display:flex;align-items:center;gap:12px;min-height:70px}nav.wrap{max-width:1340px}
@@ -144,8 +149,8 @@ nav button{flex:none;min-width:48px;min-height:44px;border:1.5px solid #ffffff40
 .cells b{margin-left:12px;font:800 20px/1 Montserrat,sans-serif;white-space:nowrap}
 @media(max-width:760px){.sk li.r{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="sec" id="competences"><div class="wrap"><h2 data-en="Technologies I use">Technologies que j’utilise</h2><ul class="tech" id="tech"></ul><h3 class="sub" data-en="Areas of expertise">Domaines de compétences</h3>
-<p data-en="One segment for each of my ten projects, lit when the skill was used.">Un segment pour chacun de mes dix projets, allumé quand la compétence a servi.</p>
+<section class="sec" id="competences"><canvas id="net" aria-hidden="true"></canvas><div class="wrap"><h2 data-en="Technologies I use">Technologies que j’utilise</h2><ul class="tech" id="tech"></ul><h3 class="sub" data-en="Areas of expertise">Domaines de compétences</h3>
+<p data-en="Each bar shows in how many of my ten projects the skill was used.">Chaque barre montre dans combien de mes dix projets la compétence a servi.</p>
 <ul class="sk" id="sk"></ul>
 <p class="deepen" data-en="&lt;b&gt;What I am deepening now:&lt;/b&gt; GreenOps and measuring AI’s footprint, RAG, embeddings, LLM evaluation, Databricks."><b>Ce que j’approfondis en ce moment :</b> GreenOps et mesure de l’empreinte de l’IA, RAG, embeddings, évaluation des LLM, Databricks.</p></div></section>
 
@@ -286,6 +291,30 @@ footer{background:var(--deep);padding-block:48px 28px;color:var(--soft)}.ft{disp
 <div class="end"><ul class="inf"><li><b data-en="E-mail">E-mail</b><a href="mailto:kacemchayma.pro@gmail.com">kacemchayma.pro@gmail.com</a></li><li><b data-en="Mobility">Mobilité</b><span data-en="Anywhere in France">Partout en France</span></li><li><b data-en="Availability">Disponibilité</b><span data-en="Six-month internship, from April 2027">Stage de six mois, dès avril 2027</span></li><li><b data-en="LinkedIn">LinkedIn</b><a href="https://www.linkedin.com/in/kacem-chaima/">linkedin.com/in/kacem-chaima</a></li><li><b data-en="GitHub">GitHub</b><a href="https://github.com/kacemchayma">github.com/kacemchayma</a></li></ul>
 <div class="ask"><h3 data-en="Do you have a data or AI internship?">Un stage en data ou en IA à proposer ?</h3><p data-en="Write to me, in French or English: I would love to talk about your project.">Écrivez-moi, en français ou en anglais : je serai ravie d’échanger sur votre projet.</p><div class="acts"><a class="btn full" href="mailto:kacemchayma.pro@gmail.com" data-en="Write an e-mail">Écrire un e-mail</a><button class="btn" id="copy" type="button" data-en="Copy the address">Copier l’adresse</button><a class="btn" data-cv href="cv/CV_Chaima_Kacem.pdf" target="_blank" rel="noopener" download="CV_Chaima_Kacem.pdf" data-en="Download my CV (PDF)">Télécharger mon CV (PDF)</a></div></div></div>
 </div></section>
+<style>
+/* COMPÉTENCES : tuiles puis domaines en trois colonnes */
+#competences{position:relative;overflow:hidden}#net{position:absolute;inset:0;width:100%;height:100%}#competences .wrap{position:relative}
+.tech li{border:1px solid #f3e6d51f;transition:transform .25s,border-color .25s,background .25s}
+.tech svg{fill:var(--c,var(--main));transition:transform .25s}
+@media(hover:hover){.tech li:hover{transform:translateY(-6px);border-color:var(--c,var(--hot));background:#46302f}.tech li:hover svg{transform:scale(1.14)}}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;align-items:start}
+.sk li.r{display:block;padding:0;border:0}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.dh h3{font-size:18px}.dh b{flex:none;font-weight:800;color:var(--hot);font-variant-numeric:tabular-nums}
+.gau{height:9px;margin:12px 0 14px;border-radius:5px;background:#ffffff1f;overflow:hidden}
+.gau i{display:block;height:100%;width:var(--w);border-radius:5px;background:linear-gradient(90deg,#cf9684,var(--hot));transform-origin:left}
+@media(max-width:960px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.sk{grid-template-columns:minmax(0,1fr)}}
+/* ANIMATIONS */
+@media screen{.rv:not(.in){opacity:0}.rv:not(.in) .gau i{transform:scaleX(0)}}
+.rv.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+.rv.in .gau i{animation:fill 1.1s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .25s) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}@keyframes fill{from{transform:scaleX(0)}}
+.me{transform-style:preserve-3d;transform:perspective(1100px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.c1{transform:translateZ(60px);animation:bob 6s ease-in-out infinite}.c2{transform:translateZ(45px);animation:bob 6s ease-in-out -2s infinite}.sql{transform:translateZ(75px);animation:bob 6s ease-in-out -4s infinite}
+@keyframes bob{50%{translate:0 -8px}}
+.xp.dr::before{transform:scaleY(var(--p,0));transform-origin:top}.xp.dr>li::before{transition:border-color .4s,box-shadow .4s}.xp.dr>li:not(.lit):not(.soon)::before{border-color:#7a6260}.xp.dr>li.lit::before{box-shadow:0 0 0 6px #e3a94f2e}
+@media(hover:hover){.pj{transition:transform .3s,box-shadow .3s}.pj:hover{transform:translateY(-8px);box-shadow:0 0 0 1.5px var(--hot),0 24px 44px -20px #000}}
+@media (prefers-reduced-motion:reduce){#ld{display:none}}
+</style>
 </main>
 <footer><div class="wrap"><div class="ft"><div><b>Chaima Kacem</b><p data-en="Data and AI engineer, for AI that is useful, lean and cost-aware. Master’s student in Business Intelligence at Université de Lorraine, looking for a six-month internship from April 2027.">Ingénieure Data et IA, pour une IA utile, sobre et au coût maîtrisé. En Master 2 Informatique Décisionnelle à l’Université de Lorraine, à la recherche d’un stage de six mois dès avril 2027.</p></div><div><b data-en="Quick links">Liens rapides</b><a href="#apropos" data-en="About">À propos</a><a href="#competences" data-en="Skills">Compétences</a><a href="#projets" data-en="Projects">Projets</a><a href="#contact">Contact</a></div><div><b data-en="Follow me">Me suivre</b><a href="https://www.linkedin.com/in/kacem-chaima/">LinkedIn</a><a href="https://github.com/kacemchayma">GitHub</a><a href="mailto:kacemchayma.pro@gmail.com">E-mail</a></div></div><p class="cr">© 2026 Chaima Kacem</p></div></footer>
 
@@ -373,6 +402,7 @@ const V={
  opinions:N(30).map(i=>{const u=8+62*Math.abs(Math.sin(i*.9)*Math.cos(i*.31)),d=8+48*Math.abs(Math.cos(i*.7));return`<rect x="${34+i*14}" y="${(95-u).toFixed(1)}" width="9" height="${u.toFixed(1)}" rx="3" fill="${A}"/><rect x="${34+i*14}" y="99" width="9" height="${d.toFixed(1)}" rx="3" fill="${H}"/>`}).join(''),
  olivier:`<path d="M0 150Q240 60 480 118" fill="none" stroke="#7b6a55" stroke-width="6"/>`+leaf(90,84)+leaf(238,62,1)+leaf(392,72)+`<rect x="184" y="14" width="108" height="98" rx="6" fill="none" stroke="${H}" stroke-width="4"/>`
 };
+const COL={Python:'#5aa0d8',Spark:'#f0783c','scikit-learn':'#f7931e',PyTorch:'#ee5b3a',TensorFlow:'#ff8f1f',Pandas:'#e8569a',R:'#6fa3e0',LangGraph:'#6fc3a5',YOLOv5:'#4fb3ff',OpenCV:'#8f7bf0',FastAPI:'#1fb89d',Docker:'#3d9ef0','Google Cloud':'#6ba1f8',BigQuery:'#7fb0ff',PostgreSQL:'#7aa7d6',MongoDB:'#5cb85c',Redis:'#ff5a4d',Plotly:'#8f9bff',Streamlit:'#ff5c5c',Git:'#f4623a'};
 const by=Object.fromEntries(P.map(p=>[p.id,p]));let L=0,cat='';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Vague de données, comme sur la bannière LinkedIn
@@ -453,8 +483,8 @@ function text(){
  $('#fil').innerHTML=F.map(f=>`<button type="button" data-c="${f[0]}">${f[1+L]}</button>`).join('');
  const lab=L?['The challenge','The solution','The result','Code on GitHub','See the case study','My role']:['Le défi','La solution','Le résultat','Code sur GitHub','Voir l’étude de cas','Mon rôle'];
  cases();$('#list').innerHTML=P.map(p=>`<article class="pj" id="${p.id}"><svg viewBox="0 0 480 190" aria-hidden="true">${V[p.id]}</svg><div><p class="where">${p.w[L]}</p><h3>${p.t[L]}</h3><p class="sp">${p.u[L]}</p><dl><dt>${lab[0]}</dt><dd>${p.p[L]}</dd><dt>${lab[1]}</dt><dd>${p.a[L]}</dd><dt>${lab[2]}</dt><dd>${p.n?`<b>${p.n[L]}</b>`:''}${p.r[L]}</dd>${p.m?`<dt>${lab[5]}</dt><dd>${p.m[L]}</dd>`:''}</dl>${tags(p.k)}${p.g?`<a href="${G+p.g}">${lab[3]}</a>`:''}${p.id==='sessions'||p.id==='menaces'?`<button type="button" class="det" data-d="${p.id}">${lab[4]}</button>`:''}</div></article>`).join('');
- $('#sk').innerHTML=K.map(k=>{const u=k[1].split(' ');return`<li class="r"><h3>${k[0][L]}</h3><div class="cells">${P.map(p=>`<i class="${u.includes(p.id)?'y':''}" title="${p.t[L]}"></i>`).join('')}<b>${u.length} / ${P.length}</b></div>${tags(k[2][L])}</li>`}).join('');
- $('#tech').innerHTML=TE.map(t=>`<li>${mk(t)}${t[0]}</li>`).join('');$('#htk').innerHTML=TE.filter(t=>HT.includes(t[0])).map(t=>`<li title="${t[0]}" role="img" aria-label="${t[0]}">${mk(t)}</li>`).join('');
+ $('#sk').innerHTML=K.map(k=>{const u=k[1].split(' ');return`<li class="r"><div class="dh"><h3>${k[0][L]}</h3><b><span data-n="${u.length}">${u.length}</span> / ${P.length}</b></div><div class="gau"><i style="--w:${u.length/P.length*100}%"></i></div>${tags(k[2][L].split(', ').slice(0,8).join(', '))}</li>`}).join('');
+ $('#tech').innerHTML=TE.map(t=>`<li style="--c:${COL[t[0]]||'#f3e6d5'}">${mk(t)}${t[0]}</li>`).join('');$('#htk').innerHTML=TE.filter(t=>HT.includes(t[0])).map(t=>`<li title="${t[0]}" role="img" aria-label="${t[0]}">${mk(t)}</li>`).join('');
  const o2=`<ul>${TE.filter(t=>t[1]).map(t=>`<li>${mk(t)}${t[0]}</li>`).join('')}</ul>`;$('#run2').innerHTML=o2+o2.replace('<ul','<ul aria-hidden="true"');
  filter();
 }
@@ -471,6 +501,30 @@ try{L=+localStorage.getItem('ck-lang')?1:0}catch{}
 text();type();wav(3);if(still)addEventListener('resize',()=>wav(3));else{setInterval(type,75);requestAnimationFrame(loop);const wo=new IntersectionObserver(e=>{seen=e[0].isIntersecting});wo.observe(wv)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.links a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55%'});
 $$('.sec,.hero').forEach(s=>io.observe(s));
+// ANIMATIONS : apparition au défilement, jauges, réseau de points, portrait en relief
+{const ld=$('#ld'),off=()=>ld&&ld.classList.add('off');if(document.readyState==='complete')setTimeout(off,350);else addEventListener('load',()=>setTimeout(off,350));setTimeout(off,2200)}
+const RV='.sec h2,.about>*,#svc>div,#tech li,#sk>li,.sub,.deepen,.xp>li,.pj,.edu>li,.trio>*';
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;ro.unobserve(t);t.classList.add('in');
+ const n=t.querySelector('[data-n]');if(n){const m=+n.dataset.n,t0=performance.now()+300,f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1000));n.textContent=Math.round(m*p);if(p<1&&n.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}}),{rootMargin:'0px 0px -7%'});
+if(!still){$$(RV).forEach(e=>{const i=[...e.parentNode.children].indexOf(e);e.style.setProperty('--d',e.matches('h2,.xp>li')?'0s':(i%9)*.06+'s');e.classList.add('rv');ro.observe(e)});
+ const xp=$('.xp'),li=[...xp.children];xp.classList.add('dr');let q=0;
+ const dr=()=>{q=0;const r=xp.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height));xp.style.setProperty('--p',p.toFixed(3));li.forEach(e=>e.classList.toggle('lit',e.offsetTop+30<=p*r.height))};
+ addEventListener('scroll',()=>{q||=requestAnimationFrame(dr)},{passive:true});addEventListener('resize',dr);dr();
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){const me=$('.me'),h=$('.hero');
+  me.style.transition='transform .25s ease-out';
+  h.addEventListener('pointermove',e=>{const r=me.getBoundingClientRect(),k=(v,a,s)=>Math.max(-1,Math.min(1,(v-a)/s));me.style.setProperty('--ry',(k(e.clientX,r.left+r.width/2,innerWidth/2)*11).toFixed(1)+'deg');me.style.setProperty('--rx',(k(e.clientY,r.top+r.height/2,innerHeight/2)*-7).toFixed(1)+'deg')});
+  h.addEventListener('pointerleave',()=>{me.style.setProperty('--ry','0deg');me.style.setProperty('--rx','0deg')})}}
+{const cv=$('#net'),x=cv.getContext('2d'),box=cv.parentNode;let W=0,H2=0,pts=[],on=false,mx=-999,my=-999,run=0;
+ const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=box.clientWidth;H2=box.clientHeight;cv.width=W*d;cv.height=H2*d;x.setTransform(d,0,0,d,0,0);
+  const n=Math.min(W<700?30:75,Math.round(W*H2/16000));pts=N(n).map(i=>pts[i]||{x:Math.random()*W,y:Math.random()*H2,a:Math.random()*6.28,s:.12+Math.random()*.2,g:i%5===0})};
+ const line=(a,b,c,e,o,m)=>{const d=Math.hypot(a-c,b-e);if(d<m){x.globalAlpha=o*(1-d/m);x.beginPath();x.moveTo(a,b);x.lineTo(c,e);x.stroke()}};
+ const paint=()=>{x.clearRect(0,0,W,H2);x.strokeStyle=A;x.lineWidth=1;pts.forEach((p,i)=>{for(let j=i+1;j<pts.length;j++)line(p.x,p.y,pts[j].x,pts[j].y,.2,140);line(p.x,p.y,mx,my,.5,170)});
+  pts.forEach(p=>{x.globalAlpha=p.g?.9:.5;x.fillStyle=p.g?H:A;x.beginPath();x.arc(p.x,p.y,p.g?2.4:1.6,0,6.3);x.fill()});x.globalAlpha=1};
+ const step=()=>{run=0;if(!on)return;pts.forEach(p=>{p.a+=(Math.random()-.5)*.06;p.x=(p.x+Math.cos(p.a)*p.s+W)%W;p.y=(p.y+Math.sin(p.a)*p.s+H2)%H2});paint();run=requestAnimationFrame(step)};
+ new ResizeObserver(()=>{size();paint()}).observe(box);
+ if(!still){new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!run)run=requestAnimationFrame(step)}).observe(box);
+  box.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});box.addEventListener('pointerleave',()=>mx=my=-999)}}
+
 }
 </script>
 </body>
