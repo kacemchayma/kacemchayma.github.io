@@ -1,6 +1,6 @@
 # Chaima Kacem, ingénieure Data et IA
 
-**Data utile. IA sobre. Coût maîtrisé.**
+**Des données brutes aux décisions claires.**
 
 Code source de mon portfolio, en français et en anglais : **[kacemchayma.github.io](https://kacemchayma.github.io)**
 
