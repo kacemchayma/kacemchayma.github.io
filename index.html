@@ -294,7 +294,7 @@ footer{background:var(--deep);padding-block:48px 28px;color:var(--soft)}.ft{disp
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fl=Math.floor;
 const G='https://github.com/kacemchayma/';
 const P=[
-{id:'sessions',c:'llm flux',t:['Débusquer les accès dormants avec un agent IA','Tracking down dormant access with an AI agent'],u:['IA agentique et data engineering','Agentic AI and data engineering'],w:['PFE, Sofrecom, groupe Orange, 2026','Final-year project, Sofrecom, Orange group, 2026'],
+{id:'sessions',c:'llm flux',t:['Débusquer les accès dormants avec un agent IA','Tracking down dormant access with an AI agent'],u:['IA agentique et data engineering','Agentic AI and data engineering'],w:['<b style="color:var(--main)">Session Terminator</b>, PFE, Sofrecom, groupe Orange, 2026','<b style="color:var(--main)">Session Terminator</b>, final-year project, Sofrecom, Orange group, 2026'],
  p:['Des accès numériques restent ouverts alors que plus personne ne s’en sert : un coût et un risque pour l’entreprise.','Digital access stays open long after anyone uses it: a cost and a risk for the company.'],
  a:['Un pipeline Kafka retrace les usages. Des règles et un score tranchent les cas clairs ; un agent LangGraph n’étudie que les cas ambigus, et un humain valide les décisions sensibles.','A Kafka pipeline traces usage. Rules and a score settle clear cases; a LangGraph agent only studies ambiguous ones, and a human approves sensitive decisions.'],
  r:['Une IA appelée seulement quand elle est utile : coût maîtrisé, avis expliqués, moins de calcul.','AI called only when it helps: controlled cost, explained opinions, less compute.'],k:'AI FinOps, Python, Kafka, LangGraph, FastAPI, MongoDB, Redis, Docker'},
@@ -425,7 +425,7 @@ function cases(){
  const fun=(t,d,n,p,h)=>`<div class="fun ${h||''}"><span><b style="text-align:left">${t}</b><small>${d}</small></span><i style="width:${p}%"></i><b>${n}</b></div>`;
  const why=a=>`<div class="why">${a.map(x=>`<div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div>`;
 
- $('#fea').innerHTML=`<article class="fe" id="d-sessions"><div class="top"><div><p class="where">${q('Projet de fin d’études, Sofrecom, groupe Orange, février à juin 2026','Final-year project, Sofrecom, Orange group, February to June 2026')}</p>
+ $('#fea').innerHTML=`<article class="fe" id="d-sessions"><div class="top"><div><p class="where">${q('Session Terminator, projet de fin d’études, Sofrecom, groupe Orange, février à juin 2026','Session Terminator, final-year project, Sofrecom, Orange group, February to June 2026')}</p>
 <h3>${q('L’IA qui sait quand se taire','The AI that knows when to stay quiet')}</h3>
 <p>${q('Des accès numériques restent parfois ouverts alors que plus personne ne s’en sert. J’ai conçu et développé une plateforme d’aide à la décision qui les repère à partir des usages, puis explique son avis.','Digital access sometimes stays open when nobody uses it any more. I designed and built a decision-support platform that spots it from usage, then explains its opinion.')}</p></div>
 ${num([[q('Moins','Less'),q('d’appels aux modèles de langage, donc un coût maîtrisé','calling on language models, so costs stay under control'),'hot'],[q('Plus','More'),q('de visibilité sur l’usage réel des accès','visibility into how access is really used')]])}</div>
